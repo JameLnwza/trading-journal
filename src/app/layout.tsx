@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import { cookies } from 'next/headers';
 import { LangProvider } from '@/components/LangProvider';
 import { LANG_COOKIE, parseLang } from '@/lib/i18n';
 import './globals.css';
 
 // Latin text and figures only; Chinese falls through to the system font.
-const plex = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Kept in the repo because fetching it from Google fails during Vercel builds.
+const plex = localFont({
+  src: [
+    { path: './fonts/plex-sans-400.woff2', weight: '400' },
+    { path: './fonts/plex-sans-500.woff2', weight: '500' },
+    { path: './fonts/plex-sans-600.woff2', weight: '600' },
+    { path: './fonts/plex-sans-700.woff2', weight: '700' },
+  ],
   variable: '--font-plex',
 });
 
